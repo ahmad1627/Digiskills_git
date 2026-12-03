@@ -1,48 +1,237 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modern Calculator</title>
-  <!-- Linking CSS file -->
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>MemberHub | Community Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="calculator">
-    <!-- Display Screen -->
-    <div class="display">
-      <div class="previous-operand" id="previous-operand"></div>
-      <div class="current-operand" id="current-operand">0</div>
-    </div>
 
-    <!-- Calculator Buttons -->
-    <div class="buttons">
-      <button class="btn action span-two" data-action="clear">AC</button>
-      <button class="btn action" data-action="delete">DEL</button>
-      <button class="btn operator" data-operator="÷">÷</button>
+    <header class="navbar">
+        <div class="brand">
+            <div class="logo">M</div>
+            <div>
+                <h2>MemberHub<span>.</span></h2>
+                <small>Community Dashboard</small>
+            </div>
+        </div>
 
-      <button class="btn number" data-number="7">7</button>
-      <button class="btn number" data-number="8">8</button>
-      <button class="btn number" data-number="9">9</button>
-      <button class="btn operator" data-operator="×">×</button>
+        <div class="database-status" id="databaseStatus">
+            <span class="status-dot"></span>
+            Checking database...
+        </div>
+    </header>
 
-      <button class="btn number" data-number="4">4</button>
-      <button class="btn number" data-number="5">5</button>
-      <button class="btn number" data-number="6">6</button>
-      <button class="btn operator" data-operator="-">-</button>
+    <main class="container">
 
-      <button class="btn number" data-number="1">1</button>
-      <button class="btn number" data-number="2">2</button>
-      <button class="btn number" data-number="3">3</button>
-      <button class="btn operator" data-operator="+">+</button>
+        <section class="hero">
+            <span class="eyebrow">MEMBER MANAGEMENT SYSTEM</span>
+            <h1>Build your <span>community.</span></h1>
+            <p>Register, connect and manage your members
+                from one beautiful dashboard.</p>
+        </section>
 
-      <button class="btn number" data-number=".">.</button>
-      <button class="btn number" data-number="0">0</button>
-      <button class="btn equals span-two" data-action="equals">=</button>
-    </div>
-  </div>
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon purple">♟</div>
+                <div>
+                    <p>Total Members</p>
+                    <h2 id="totalUsers">00</h2>
+                </div>
+            </div>
 
-  <!-- Linking JavaScript file -->
-  <script src="script.js"></script>
+            <div class="stat-card">
+                <div class="stat-icon green">◉</div>
+                <div>
+                    <p>Database</p>
+                    <h2>MongoDB</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">✓</div>
+                <div>
+                    <p>Account Status</p>
+                    <h2 id="accountStatus">Guest</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard">
+
+            <!-- Registration and Login Section -->
+
+            <div class="panel auth-panel">
+
+                <div class="tabs">
+                    <button type="button"
+                            id="registerTab"
+                            class="tab active">
+                        Register
+                    </button>
+
+                    <button type="button"
+                            id="loginTab"
+                            class="tab">
+                        Sign In
+                    </button>
+                </div>
+
+                <!-- Registration Form -->
+
+                <form id="registerForm">
+
+                    <h2>Create your account</h2>
+                    <p class="subtitle">
+                        Join our growing community today.
+                    </p>
+
+                    <div class="input-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text"
+                               id="regName"
+                               name="name"
+                               placeholder="Enter your full name"
+                               autocomplete="name"
+                               maxlength="60"
+                               required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email"
+                               id="regEmail"
+                               name="email"
+                               placeholder="you@example.com"
+                               autocomplete="email"
+                               required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password"
+                               id="regPassword"
+                               name="password"
+                               placeholder="Minimum 8 characters"
+                               autocomplete="new-password"
+                               minlength="8"
+                               required>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Create My Account →
+                    </button>
+
+                    <p class="form-note">
+                        Your password is securely protected.
+                    </p>
+
+                </form>
+
+                <!-- Login Form -->
+
+                <form id="loginForm" class="hidden">
+
+                    <h2>Welcome back!</h2>
+                    <p class="subtitle">
+                        Sign in to access your account.
+                    </p>
+
+                    <div class="input-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email"
+                               id="loginEmail"
+                               name="email"
+                               placeholder="you@example.com"
+                               autocomplete="email"
+                               required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password"
+                               id="loginPassword"
+                               name="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Sign In →
+                    </button>
+
+                </form>
+
+                <!-- Logged In User -->
+
+                <section id="welcomeBox" class="welcome-box hidden">
+
+                    <div class="welcome-icon">✓</div>
+
+                    <h2>Welcome, <span id="loggedUser"></span>!</h2>
+
+                    <p>You have successfully signed in.</p>
+
+                    <button type="button"
+                            id="logoutBtn"
+                            class="primary-btn">
+                        Sign Out
+                    </button>
+
+                </section>
+
+                <p id="message" class="message" role="status"></p>
+
+            </div>
+
+            <!-- Registered Members Dashboard -->
+
+            <div class="panel members-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">OUR COMMUNITY</span>
+                        <h2>Registered Members</h2>
+                    </div>
+
+                    <span class="live-badge">● Members</span>
+                </div>
+
+                <p class="subtitle">
+                    All registered members in sequential order.
+                </p>
+
+                <div class="list-heading">
+                    <span>NO.</span>
+                    <span>MEMBER NAME</span>
+                    <span>STATUS</span>
+                </div>
+
+                <div id="usersList" class="users-list">
+
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">♟</div>
+                        <h3>No members yet</h3>
+                        <p>Registered members will appear here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            MemberHub © 2026 —
+            Built with HTML, CSS, JavaScript & Node.js
+        </footer>
+
+    </main>
+
 </body>
 </html>
